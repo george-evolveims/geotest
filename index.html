@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Tetris</h1>
+    </header>
+
+    <!-- Home screen: start screen and return destination after game over -->
+    <section id="home-screen" class="home-screen" aria-label="Home screen">
+      <div class="home-content">
+        <h2 id="home-title" class="home-heading">Welcome</h2>
+        <p id="home-subtitle" class="home-subtitle">Stack blocks, clear lines, beat your high score.</p>
+        <p id="home-final-score" class="home-final-score hidden"></p>
+
+        <div id="home-initials-section" class="initials-section hidden">
+          <label for="home-initials-input">New high score! Enter initials:</label>
+          <input id="home-initials-input" type="text" maxlength="3" placeholder="ABC" autocomplete="off">
+          <button id="home-save-score-btn" type="button" class="btn">Save Score</button>
+        </div>
+
+        <div class="home-actions">
+          <button id="home-new-game-btn" type="button" class="btn btn-primary">New Game</button>
+        </div>
+
+        <section class="panel home-high-scores">
+          <h2>High Scores</h2>
+          <table class="high-scores" aria-label="High scores">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Score</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="home-high-scores-body">
+            </tbody>
+          </table>
+        </section>
+
+        <section class="panel settings-panel">
+          <h2>Settings</h2>
+          <label class="toggle-label">
+            <input id="ghost-toggle-home" type="checkbox" checked>
+            Show ghost piece
+          </label>
+        </section>
+      </div>
+    </section>
+
+    <!-- Active game view: hidden on home screen -->
+    <main id="game-screen" class="game-screen hidden" aria-label="Game">
+      <div class="game-layout">
+        <section class="playfield-section">
+          <canvas id="game-canvas" width="300" height="600" aria-label="Tetris playfield"></canvas>
+          <div id="overlay" class="overlay hidden" aria-live="polite">
+            <div class="overlay-content">
+              <h2 id="overlay-title">Paused</h2>
+              <p id="overlay-message">Press P to resume</p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel">
+            <h2>Score</h2>
+            <dl class="stats">
+              <div class="stat-row">
+                <dt>Score</dt>
+                <dd id="score-value">0</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Lines</dt>
+                <dd id="lines-value">0</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Level</dt>
+                <dd id="level-value">0</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="panel">
+            <h2>Next</h2>
+            <canvas id="next-canvas" width="120" height="120" aria-label="Next piece preview"></canvas>
+          </section>
+
+          <section class="panel settings-panel">
+            <h2>Settings</h2>
+            <label class="toggle-label">
+              <input id="ghost-toggle-game" type="checkbox" checked>
+              Show ghost piece
+            </label>
+          </section>
+
+          <section class="panel controls-help">
+            <h2>Controls</h2>
+            <ul>
+              <li><kbd>←</kbd> <kbd>→</kbd> Move</li>
+              <li><kbd>↓</kbd> Soft drop</li>
+              <li><kbd>↑</kbd> / <kbd>X</kbd> Rotate CW</li>
+              <li><kbd>Z</kbd> Rotate CCW</li>
+              <li><kbd>Space</kbd> Hard drop</li>
+              <li><kbd>P</kbd> Pause</li>
+              <li><kbd>Esc</kbd> Home</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/constants.js"></script>
+  <script src="js/pieces.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
